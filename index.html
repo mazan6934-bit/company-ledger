@@ -6,59 +6,81 @@
 <title>Ledger — Stenve · Arteon · Saad Zia Films</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
   :root{
-    --paper:#E7E9E1;
+    --paper:#F6F1E6;
+    --paper-deep:#EEE6D3;
     --card:#FFFFFF;
-    --ink:#17241F;
-    --ink-soft:#57685F;
-    --ink-faint:#93A096;
-    --rule:#CDD3C4;
-    --income:#2E6F4E;
-    --income-bg:#E3EFE7;
-    --expense:#A6402A;
-    --expense-bg:#F4E5DF;
-    --brass:#AD8348;
-    --brass-dark:#8A6535;
-    --stenve:#2B6E7E;
-    --stenve-bg:#E1EBED;
-    --arteon:#AD8348;
-    --arteon-bg:#F0E7D6;
-    --saadzia:#6B3A52;
-    --saadzia-bg:#EBE0E5;
-    --font-display:'Spectral', Georgia, serif;
-    --font-body:'IBM Plex Sans', system-ui, sans-serif;
+    --ink:#1C2B22;
+    --ink-soft:#5B6A5D;
+    --ink-faint:#98A292;
+    --rule:#DFD6BC;
+    --gold:#B8862B;
+    --gold-soft:#E4D2A4;
+    --income:#1E7A5A;
+    --income-bg:#E2F1E7;
+    --expense:#8C3B3B;
+    --expense-bg:#F5E6E2;
+    --stenve:#1F7A8C;
+    --stenve-bg:#DEEDF1;
+    --arteon:#B8862B;
+    --arteon-bg:#F3E9D2;
+    --saadzia:#6B3452;
+    --saadzia-bg:#EDE0E7;
+    --font-display:'Fraunces', Georgia, serif;
+    --font-body:'Inter', system-ui, sans-serif;
     --font-mono:'IBM Plex Mono', 'Courier New', monospace;
+    --ease:cubic-bezier(.22,.68,0,1);
   }
   *{box-sizing:border-box;}
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
   body{
     margin:0;
-    background:var(--paper);
+    background:
+      radial-gradient(1200px 500px at 15% -10%, #FBF7EC 0%, transparent 60%),
+      var(--paper);
     color:var(--ink);
     font-family:var(--font-body);
     font-size:14px;
-    line-height:1.5;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
   }
   .wrap{
     max-width:980px;
     margin:0 auto;
-    padding:28px 20px 80px;
+    padding:32px 20px 90px;
   }
   .masthead{
     display:flex;
-    align-items:baseline;
+    align-items:flex-end;
     justify-content:space-between;
-    border-bottom:2px solid var(--ink);
-    padding-bottom:14px;
+    border-bottom:2.5px solid var(--ink);
+    padding-bottom:16px;
     margin-bottom:0;
     flex-wrap:wrap;
     gap:8px;
+    animation:riseIn .5s var(--ease) both;
+  }
+  .masthead-left{ display:flex; align-items:center; gap:12px; }
+  .seal{
+    width:34px;height:34px;
+    border-radius:50%;
+    border:1.5px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:15px;
+    color:var(--gold);
+    flex:none;
   }
   .masthead h1{
     font-family:var(--font-display);
     font-weight:600;
-    font-size:26px;
+    font-size:29px;
     margin:0;
     letter-spacing:0.2px;
   }
@@ -73,27 +95,29 @@
     display:flex;
     gap:6px;
     margin-top:0;
+    flex-wrap:wrap;
+    animation:riseIn .5s var(--ease) .06s both;
   }
   .tab{
     font-family:var(--font-display);
-    font-size:14px;
+    font-size:14.5px;
     font-weight:600;
-    padding:10px 18px 9px;
-    background:#DBDECF;
+    padding:11px 20px 10px;
+    background:var(--paper-deep);
     color:var(--ink-soft);
     border:none;
-    border-radius:6px 6px 0 0;
+    border-radius:8px 8px 0 0;
     cursor:pointer;
     position:relative;
     top:2px;
-    transition:background .15s, color .15s;
+    transition:background .18s var(--ease), color .18s var(--ease), transform .12s var(--ease);
   }
-  .tab:hover{ color:var(--ink); }
+  .tab:hover{ color:var(--ink); transform:translateY(-1px); }
   .tab.active{
     background:var(--card);
     color:var(--ink);
     top:0;
-    box-shadow:0 -1px 0 rgba(0,0,0,0.04);
+    box-shadow:0 -2px 8px rgba(28,43,34,0.06);
   }
   .tab .dot{
     display:inline-block;
@@ -105,26 +129,34 @@
   }
   .panel{
     background:var(--card);
-    border-radius:0 6px 6px 6px;
-    padding:26px 26px 8px;
-    box-shadow:0 1px 3px rgba(0,0,0,0.06);
+    border-radius:0 12px 12px 12px;
+    padding:28px 28px 10px;
+    box-shadow:0 4px 24px rgba(28,43,34,0.07);
+    animation:fadeSlide .38s var(--ease) both;
   }
+  @keyframes riseIn{ from{ opacity:0; transform:translateY(8px);} to{ opacity:1; transform:translateY(0);} }
+  @keyframes fadeSlide{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:translateY(0);} }
+  @keyframes popIn{ from{ opacity:0; transform:translateY(6px) scale(.98);} to{ opacity:1; transform:translateY(0) scale(1);} }
   /* ---- Overview ---- */
   .ov-grid{
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:14px;
+    gap:16px;
     margin-bottom:22px;
   }
   .ov-card{
     border:1px solid var(--rule);
-    border-radius:5px;
-    padding:16px;
-    border-left:4px solid var(--accent, var(--brass));
+    border-radius:10px;
+    padding:18px;
+    border-left:4px solid var(--accent, var(--gold));
+    background:linear-gradient(180deg, #FFFFFF 0%, #FDFCF8 100%);
+    transition:transform .18s var(--ease), box-shadow .18s var(--ease);
+    animation:popIn .4s var(--ease) both;
   }
+  .ov-card:hover{ transform:translateY(-3px); box-shadow:0 10px 26px rgba(28,43,34,0.10); }
   .ov-card h3{
     font-family:var(--font-display);
-    font-size:16px;
+    font-size:17px;
     margin:0 0 2px;
   }
   .ov-card .type-badge{
@@ -136,14 +168,14 @@
   }
   .ov-card .net{
     font-family:var(--font-mono);
-    font-size:22px;
+    font-size:23px;
     margin-top:10px;
     font-weight:600;
   }
-  .ov-card .bars{ margin-top:10px; }
-  .ov-bar-row{ display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:11px; margin-top:4px;}
-  .ov-bar-track{ flex:1; height:6px; background:var(--paper); border-radius:3px; overflow:hidden;}
-  .ov-bar-fill{ height:100%; border-radius:3px; }
+  .ov-card .bars{ margin-top:12px; }
+  .ov-bar-row{ display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:11px; margin-top:5px;}
+  .ov-bar-track{ flex:1; height:6px; background:var(--paper-deep); border-radius:3px; overflow:hidden;}
+  .ov-bar-fill{ height:100%; border-radius:3px; transition:width .6s var(--ease); }
   .combined{
     font-family:var(--font-mono);
     font-size:12px;
@@ -151,6 +183,11 @@
     border-top:1px solid var(--rule);
     padding-top:14px;
     margin-top:4px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
   }
   /* ---- Company header ---- */
   .co-head{
@@ -159,12 +196,12 @@
     align-items:flex-start;
     flex-wrap:wrap;
     gap:10px;
-    margin-bottom:18px;
+    margin-bottom:20px;
   }
   .co-head h2{
     font-family:var(--font-display);
-    font-size:24px;
-    margin:0 0 2px;
+    font-size:26px;
+    margin:0 0 3px;
   }
   .co-head .tagline{
     color:var(--ink-soft);
@@ -175,7 +212,7 @@
     font-size:10px;
     text-transform:uppercase;
     letter-spacing:.06em;
-    padding:3px 9px;
+    padding:4px 10px;
     border-radius:20px;
     background:var(--accent-bg);
     color:var(--accent);
@@ -189,9 +226,12 @@
   }
   .stat{
     border:1px solid var(--rule);
-    border-radius:5px;
-    padding:12px 14px;
+    border-radius:10px;
+    padding:14px 16px;
+    background:#FDFCF8;
+    transition:transform .18s var(--ease), box-shadow .18s var(--ease);
   }
+  .stat:hover{ transform:translateY(-2px); box-shadow:0 8px 20px rgba(28,43,34,0.08); }
   .stat .label{
     font-family:var(--font-mono);
     font-size:10px;
@@ -201,19 +241,19 @@
   }
   .stat .val{
     font-family:var(--font-mono);
-    font-size:19px;
+    font-size:20px;
     font-weight:600;
-    margin-top:4px;
+    margin-top:5px;
   }
   .stat.income .val{ color:var(--income); }
   .stat.expense .val{ color:var(--expense); }
   /* ---- Entry box ---- */
   .entry-box{
     border:1px solid var(--rule);
-    border-radius:6px;
-    padding:16px;
-    margin-bottom:20px;
-    background:#FBFBF9;
+    border-radius:10px;
+    padding:18px;
+    margin-bottom:22px;
+    background:linear-gradient(180deg, #FDFBF5 0%, #FAF6EA 100%);
   }
   .entry-box label{
     font-family:var(--font-mono);
@@ -222,26 +262,28 @@
     letter-spacing:.06em;
     color:var(--ink-soft);
     display:block;
-    margin-bottom:7px;
+    margin-bottom:8px;
   }
   .entry-box textarea{
     width:100%;
-    min-height:56px;
+    min-height:58px;
     resize:vertical;
     font-family:var(--font-body);
-    font-size:14px;
+    font-size:14.5px;
     border:1px solid var(--rule);
-    border-radius:4px;
-    padding:10px 12px;
+    border-radius:8px;
+    padding:11px 13px;
     color:var(--ink);
     background:#fff;
+    transition:border-color .15s var(--ease), box-shadow .15s var(--ease);
   }
-  .entry-box textarea:focus{ outline:2px solid var(--accent); outline-offset:1px; }
+  .entry-box textarea:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
   .entry-actions{
     display:flex;
     gap:10px;
     align-items:center;
-    margin-top:10px;
+    margin-top:12px;
+    flex-wrap:wrap;
   }
   button{
     font-family:var(--font-body);
@@ -251,11 +293,14 @@
     border:1px solid var(--ink);
     background:var(--ink);
     color:#fff;
-    padding:9px 16px;
-    border-radius:4px;
+    padding:10px 18px;
+    border-radius:8px;
     font-size:13px;
-    font-weight:500;
+    font-weight:600;
+    transition:transform .12s var(--ease), box-shadow .12s var(--ease), opacity .12s var(--ease);
   }
+  .btn:hover:not(:disabled){ transform:translateY(-1px); box-shadow:0 6px 16px rgba(28,43,34,0.18); }
+  .btn:active:not(:disabled){ transform:translateY(0) scale(.98); }
   .btn:disabled{ opacity:.5; cursor:default; }
   .btn.secondary{
     background:transparent;
@@ -265,8 +310,14 @@
     background:transparent;
     border-color:var(--rule);
     color:var(--ink-soft);
-    font-size:12px;
-    padding:7px 12px;
+    font-size:12.5px;
+    padding:8px 14px;
+    font-weight:500;
+  }
+  .btn.ghost:hover:not(:disabled){ border-color:var(--ink-soft); color:var(--ink); box-shadow:none; }
+  .btn.excel{
+    background:var(--income);
+    border-color:var(--income);
   }
   .btn.danger{
     background:transparent;
@@ -283,35 +334,46 @@
     font-size:12.5px;
     color:var(--expense);
     background:var(--expense-bg);
-    border-radius:4px;
-    padding:8px 10px;
+    border-radius:8px;
+    padding:10px 12px;
+    animation:popIn .25s var(--ease) both;
+  }
+  .note-box{
+    margin:14px 0;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    background:var(--paper-deep);
+    border-radius:8px;
+    padding:10px 12px;
+    line-height:1.5;
   }
   /* ---- Review ---- */
   .review{
     border:1.5px dashed var(--accent);
-    border-radius:6px;
-    padding:14px 16px;
-    margin-bottom:20px;
+    border-radius:10px;
+    padding:16px 18px;
+    margin-bottom:22px;
     background:var(--accent-bg);
+    animation:popIn .3s var(--ease) both;
   }
   .review h4{
     font-family:var(--font-display);
-    font-size:14px;
-    margin:0 0 10px;
+    font-size:15px;
+    margin:0 0 12px;
   }
   .review-row{
     display:grid;
-    grid-template-columns:90px 1fr 1fr 110px 110px 26px;
+    grid-template-columns:90px 1fr 1fr 110px 130px 26px;
     gap:7px;
     align-items:center;
-    margin-bottom:7px;
+    margin-bottom:8px;
   }
   .review-row select, .review-row input{
     font-family:var(--font-body);
     font-size:12.5px;
-    padding:6px 7px;
+    padding:7px 8px;
     border:1px solid var(--rule);
-    border-radius:4px;
+    border-radius:6px;
     background:#fff;
     color:var(--ink);
     width:100%;
@@ -321,14 +383,16 @@
     background:none;
     border:none;
     color:var(--ink-faint);
-    font-size:16px;
+    font-size:17px;
     line-height:1;
+    transition:color .15s;
   }
   .row-del:hover{ color:var(--expense); }
   .review-foot{
     display:flex;
     gap:10px;
-    margin-top:10px;
+    margin-top:12px;
+    flex-wrap:wrap;
   }
   /* ---- Ledger table ---- */
   table{
@@ -344,16 +408,18 @@
     color:var(--ink-faint);
     text-align:left;
     border-bottom:1.5px solid var(--ink);
-    padding:0 8px 8px;
+    padding:0 8px 10px;
   }
   thead th.num{ text-align:right; }
+  tbody tr{ animation:popIn .3s var(--ease) both; }
   tbody td{
-    padding:9px 8px;
+    padding:11px 8px;
     border-bottom:1px solid var(--rule);
     font-size:13px;
     vertical-align:top;
+    transition:background .15s;
   }
-  tbody tr:hover{ background:#FAFAF7; }
+  tbody tr:hover td{ background:#FBF8EF; }
   td.date{ font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); white-space:nowrap; }
   td.cat{ color:var(--ink-soft); font-size:12.5px; }
   td.amt{ text-align:right; font-family:var(--font-mono); font-weight:600; white-space:nowrap; }
@@ -362,20 +428,23 @@
   td.del{ text-align:right; width:20px; }
   .empty{
     text-align:center;
-    padding:40px 10px;
+    padding:44px 10px;
     color:var(--ink-faint);
     font-family:var(--font-display);
-    font-size:15px;
+    font-size:15.5px;
     font-style:italic;
   }
   .foot-bar{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:14px 0 6px;
+    padding:16px 0 8px;
     border-top:1px solid var(--rule);
-    margin-top:6px;
+    margin-top:8px;
+    flex-wrap:wrap;
+    gap:10px;
   }
+  .foot-actions{ display:flex; gap:8px; flex-wrap:wrap; }
   .spinner{
     width:13px;height:13px;
     border:2px solid rgba(255,255,255,.4);
@@ -387,14 +456,33 @@
     vertical-align:-2px;
   }
   @keyframes spin{ to{ transform:rotate(360deg); } }
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:22px;
+    transform:translateX(-50%) translateY(0);
+    background:var(--ink);
+    color:#fff;
+    font-family:var(--font-body);
+    font-size:13px;
+    font-weight:500;
+    padding:11px 18px;
+    border-radius:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+    z-index:50;
+    animation:toastIn .35s var(--ease) both;
+  }
+  @keyframes toastIn{ from{ opacity:0; transform:translateX(-50%) translateY(14px);} to{ opacity:1; transform:translateX(-50%) translateY(0);} }
   @media (max-width:640px){
     .ov-grid, .stat-row{ grid-template-columns:1fr; }
     .review-row{ grid-template-columns:1fr 1fr; grid-auto-rows:auto; }
+    .panel{ padding:20px 16px 10px; }
   }
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<div id="toast-root"></div>
 
 <script>
 const COMPANIES = {
@@ -467,6 +555,11 @@ function fmt(n){
 function escapeHtml(s){
   return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+function showToast(msg){
+  const root = document.getElementById("toast-root");
+  root.innerHTML = `<div class="toast">${escapeHtml(msg)}</div>`;
+  setTimeout(() => { if (root.firstChild) root.innerHTML = ""; }, 2400);
+}
 
 async function loadAll(){
   if (!state.storageAvailable){
@@ -479,7 +572,6 @@ async function loadAll(){
       const res = await storage.get(`ledger:${id}`);
       state.ledgers[id] = res && res.value ? JSON.parse(res.value) : [];
     }catch(e){
-      // A missing key throws rather than returning null — treat as "no entries yet", not a failure.
       state.ledgers[id] = [];
     }
   }
@@ -488,10 +580,9 @@ async function loadAll(){
 }
 
 async function saveLedger(id){
-  if (!state.storageAvailable) return;
   try{
-    const result = await storage.set(`ledger:${id}`, JSON.stringify(state.ledgers[id]));
-    state.saveStatus = result ? { ok: true, at: Date.now() } : { ok: false, message: "Save returned no confirmation — the entry may not have persisted." };
+    await storage.set(`ledger:${id}`, JSON.stringify(state.ledgers[id]));
+    state.saveStatus = { ok: true };
   }catch(e){
     console.error("Storage save failed", e);
     state.saveStatus = { ok: false, message: (e && e.message) ? e.message : "Unknown storage error." };
@@ -572,43 +663,47 @@ function addManualRow(id){
 }
 
 function updatePendingField(id, rowId, field, value){
-  const row = (state.pending[id] || []).find(r => r.id === rowId);
+  const rows = state.pending[id];
+  if (!rows) return;
+  const row = rows.find(r => r.id === rowId);
   if (!row) return;
-  row[field] = value;
+  row[field] = field === "amount" ? value : value;
   if (field === "type"){
-    // category list depends on type, so the select options must refresh
     const co = COMPANIES[id];
-    const list = value === "income" ? co.incomeCategories : co.expenseCategories;
-    if (!list.includes(row.category)) row.category = list[0];
-    render();
+    const validCats = value === "income" ? co.incomeCategories : co.expenseCategories;
+    if (!validCats.includes(row.category)) row.category = validCats[0];
   }
-  // other fields (category, description, amount, date) update state only —
-  // no re-render, so the input keeps focus and cursor position while typing
+  render();
 }
 
 function removePendingRow(id, rowId){
-  state.pending[id] = (state.pending[id] || []).filter(r => r.id !== rowId);
+  const rows = state.pending[id];
+  if (!rows) return;
+  state.pending[id] = rows.filter(r => r.id !== rowId);
   render();
 }
 
 function discardPending(id){
   state.pending[id] = null;
-  state.error[id] = null;
   render();
 }
 
 async function confirmPending(id){
-  const rows = (state.pending[id] || []).filter(r => Number(r.amount) > 0);
-  if (rows.length === 0) { state.pending[id] = null; render(); return; }
-  const clean = rows.map(r => ({ ...r, amount: Number(r.amount), description: r.description || (r.category) }));
-  state.ledgers[id] = [...clean, ...state.ledgers[id]];
+  const rows = (state.pending[id] || []).map(r => ({
+    id: r.id, type: r.type, category: r.category,
+    amount: Math.abs(Number(r.amount) || 0),
+    description: (r.description || "").trim(),
+    date: /^\d{4}-\d{2}-\d{2}$/.test(r.date) ? r.date : todayISO()
+  })).filter(r => r.amount > 0);
+  state.ledgers[id] = [...(state.ledgers[id] || []), ...rows];
   state.pending[id] = null;
   render();
   await saveLedger(id);
+  showToast(`${rows.length} ${rows.length === 1 ? "entry" : "entries"} posted to ${COMPANIES[id].name}`);
 }
 
 async function deleteTransaction(id, txId){
-  state.ledgers[id] = state.ledgers[id].filter(t => t.id !== txId);
+  state.ledgers[id] = (state.ledgers[id] || []).filter(t => t.id !== txId);
   render();
   await saveLedger(id);
 }
@@ -622,6 +717,62 @@ async function resetLedger(id){
 
 function setTab(tab){ state.activeTab = tab; render(); }
 
+/* ---------------- Excel export ---------------- */
+function monthKey(dateStr){ return (dateStr || "").slice(0,7); } // YYYY-MM
+function monthLabel(key){
+  if (!key) return "Unknown";
+  const [y,m] = key.split("-");
+  const d = new Date(Number(y), Number(m)-1, 1);
+  return d.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+}
+function buildMonthlySummary(list){
+  const map = {};
+  list.forEach(t => {
+    const k = monthKey(t.date);
+    if (!map[k]) map[k] = { month: k, income: 0, expense: 0 };
+    if (t.type === "income") map[k].income += Number(t.amount); else map[k].expense += Number(t.amount);
+  });
+  return Object.values(map).sort((a,b) => a.month.localeCompare(b.month))
+    .map(r => ({ Month: monthLabel(r.month), Income: r.income, Expense: r.expense, Net: r.income - r.expense }));
+}
+function txSheetData(list){
+  return list.slice().sort((a,b) => (a.date+a.id).localeCompare(b.date+b.id)).map(t => ({
+    Date: t.date, Description: t.description, Category: t.category,
+    Type: t.type === "income" ? "Income" : "Expense",
+    Amount: t.type === "income" ? Number(t.amount) : -Number(t.amount)
+  }));
+}
+function exportCompanyExcel(id){
+  const co = COMPANIES[id];
+  const list = state.ledgers[id] || [];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(txSheetData(list)), "Transactions");
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(buildMonthlySummary(list)), "Monthly Summary");
+  XLSX.writeFile(wb, `${co.name.replace(/\s+/g,"-")}-Ledger-${todayISO()}.xlsx`);
+  showToast(`Exported ${co.name} ledger to Excel`);
+}
+function exportAllExcel(){
+  const wb = XLSX.utils.book_new();
+  COMPANY_IDS.forEach(id => {
+    const co = COMPANIES[id];
+    const list = state.ledgers[id] || [];
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(txSheetData(list)), co.name.slice(0,28));
+  });
+  const map = {};
+  COMPANY_IDS.forEach(id => {
+    (state.ledgers[id] || []).forEach(t => {
+      const k = monthKey(t.date);
+      if (!map[k]) map[k] = { month: k, income: 0, expense: 0 };
+      if (t.type === "income") map[k].income += Number(t.amount); else map[k].expense += Number(t.amount);
+    });
+  });
+  const combinedRows = Object.values(map).sort((a,b) => a.month.localeCompare(b.month))
+    .map(r => ({ Month: monthLabel(r.month), Income: r.income, Expense: r.expense, Net: r.income - r.expense }));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(combinedRows), "Combined Monthly");
+  XLSX.writeFile(wb, `All-Companies-Ledger-${todayISO()}.xlsx`);
+  showToast("Exported combined report to Excel");
+}
+
 function renderTabs(){
   const items = [{ id: "overview", label: "Overview", dot: "var(--ink-faint)" }]
     .concat(COMPANY_IDS.map(id => ({ id, label: COMPANIES[id].name, dot: COMPANIES[id].accent })));
@@ -632,12 +783,12 @@ function renderTabs(){
 }
 
 function renderOverview(){
-  const rows = COMPANY_IDS.map(id => {
+  const rows = COMPANY_IDS.map((id, i) => {
     const co = COMPANIES[id];
     const t = totals(id);
     const max = Math.max(t.income, t.expense, 1);
     return `
-    <div class="ov-card" style="--accent:${co.accent}">
+    <div class="ov-card" style="--accent:${co.accent}; animation-delay:${i*0.05}s">
       <span class="type-badge">${co.type}</span>
       <h3>${escapeHtml(co.name)}</h3>
       <div class="net" style="color:${t.net >= 0 ? "var(--income)" : "var(--expense)"}">${fmt(t.net)}</div>
@@ -655,7 +806,10 @@ function renderOverview(){
     <div class="panel">
       <div class="co-head"><div><h2>All Companies</h2><div class="tagline">Combined snapshot across the group</div></div></div>
       <div class="ov-grid">${rows}</div>
-      <div class="combined">COMBINED INCOME ${fmt(combinedIncome)} &nbsp;·&nbsp; COMBINED EXPENSE ${fmt(combinedExpense)} &nbsp;·&nbsp; COMBINED NET ${fmt(combinedIncome - combinedExpense)}</div>
+      <div class="combined">
+        <span>COMBINED INCOME ${fmt(combinedIncome)} &nbsp;·&nbsp; COMBINED EXPENSE ${fmt(combinedExpense)} &nbsp;·&nbsp; COMBINED NET ${fmt(combinedIncome - combinedExpense)}</span>
+        <button class="btn excel" data-action="export-all">⬇ Export monthly report (Excel)</button>
+      </div>
     </div>`;
 }
 
@@ -713,8 +867,8 @@ function renderCompany(id){
 
   const tableRows = list.length === 0
     ? `<tr><td colspan="5" class="empty">No entries yet for ${escapeHtml(co.name)}. Post your first one above.</td></tr>`
-    : list.slice().sort((a,b) => (b.date+b.id).localeCompare(a.date+a.id)).map(tx => `
-      <tr>
+    : list.slice().sort((a,b) => (b.date+b.id).localeCompare(a.date+a.id)).map((tx, i) => `
+      <tr style="animation-delay:${Math.min(i,10)*0.03}s">
         <td class="date">${tx.date}</td>
         <td>${escapeHtml(tx.description)}</td>
         <td class="cat">${escapeHtml(tx.category)}</td>
@@ -741,26 +895,27 @@ function renderCompany(id){
       </table>
       <div class="foot-bar">
         <span class="hint">${list.length} ${list.length === 1 ? "entry" : "entries"}</span>
-        <button class="btn ghost" data-action="reset" data-co="${id}">Clear ledger</button>
+        <div class="foot-actions">
+          <button class="btn excel" data-action="export-one" data-co="${id}">⬇ Export to Excel</button>
+          <button class="btn ghost" data-action="reset" data-co="${id}">Clear ledger</button>
+        </div>
       </div>
     </div>`;
 }
 
 function renderStatusBanner(){
   if (!state.storageAvailable){
-    return `<div class="error-box" style="margin:12px 0;">
+    return `<div class="error-box" style="margin:14px 0;">
       This browser has no storage available at all (this can happen in private/incognito mode), so entries will only last for this session.
     </div>`;
   }
   if (STORAGE_BACKEND === "local"){
-    return `<div class="error-box" style="margin:12px 0; color:var(--ink-soft); background:#EFEDE4;">
-      Saving to this browser's on-device storage (not your Claude account). On iPhone, this only stays put if you open this <em>same</em> file the same way each time —
-      opening it from Files/Documents can hand you a fresh copy with empty storage. For reliability: open it once in Safari, then use Share → <strong>Add to Home Screen</strong>,
-      and always launch it from that icon.
+    return `<div class="note-box">
+      Saved on this device only (browser storage, not your Claude account). On iPhone, keep opening it the same way — via its <strong>Home Screen icon</strong> — so it always finds the same saved data.
     </div>`;
   }
   if (state.saveStatus && state.saveStatus.ok === false){
-    return `<div class="error-box" style="margin:12px 0;">
+    return `<div class="error-box" style="margin:14px 0;">
       Last save didn't go through: ${escapeHtml(state.saveStatus.message)}. Your entry is still visible here for now, but try posting it again — if this keeps happening, refresh the page once and re-enter the last item.
     </div>`;
   }
@@ -770,7 +925,7 @@ function renderStatusBanner(){
 function render(){
   const app = document.getElementById("app");
   if (!state.loaded){
-    app.innerHTML = `<div class="masthead"><h1>Ledger</h1></div><div class="panel" style="margin-top:14px;"><p class="hint">Loading…</p></div>`;
+    app.innerHTML = `<div class="masthead"><div class="masthead-left"><span class="seal">L</span><h1>Ledger</h1></div></div><div class="panel" style="margin-top:14px;"><p class="hint">Loading…</p></div>`;
     return;
   }
   let body;
@@ -779,7 +934,10 @@ function render(){
 
   app.innerHTML = `
     <div class="masthead">
-      <h1>Ledger</h1>
+      <div class="masthead-left">
+        <span class="seal">L</span>
+        <h1>Ledger</h1>
+      </div>
       <span class="sub">Stenve · Arteon Studios · Saad Zia Films</span>
     </div>
     ${renderStatusBanner()}
@@ -813,6 +971,12 @@ function attachEvents(){
   });
   document.querySelectorAll('[data-action="reset"]').forEach(el => {
     el.addEventListener("click", () => resetLedger(el.dataset.co));
+  });
+  document.querySelectorAll('[data-action="export-one"]').forEach(el => {
+    el.addEventListener("click", () => exportCompanyExcel(el.dataset.co));
+  });
+  document.querySelectorAll('[data-action="export-all"]').forEach(el => {
+    el.addEventListener("click", () => exportAllExcel());
   });
   document.querySelectorAll(".review-row[data-row]").forEach(rowEl => {
     const rowId = rowEl.dataset.row;
