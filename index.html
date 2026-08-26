@@ -340,13 +340,27 @@
   }
   .note-box{
     margin:14px 0;
-    font-size:12.5px;
+    font-size:12px;
     color:var(--ink-soft);
     background:var(--paper-deep);
     border-radius:8px;
-    padding:10px 12px;
-    line-height:1.5;
+    padding:9px 10px 9px 12px;
+    line-height:1.45;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:10px;
   }
+  .note-close{
+    background:none;
+    border:none;
+    color:var(--ink-faint);
+    font-size:16px;
+    line-height:1;
+    flex:none;
+    padding:0 2px;
+  }
+  .note-close:hover{ color:var(--ink); }
   /* ---- Review ---- */
   .review{
     border:1.5px dashed var(--accent);
@@ -543,7 +557,8 @@ const state = {
   error: { stenve: null, arteon: null, saadzia: null },
   loaded: false,
   storageAvailable: STORAGE_BACKEND !== "none",
-  saveStatus: null // { ok: true } | { ok: false, message: "..." }
+  saveStatus: null, // { ok: true } | { ok: false, message: "..." }
+  noteDismissed: false
 };
 
 function uid(){ return Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
@@ -909,9 +924,10 @@ function renderStatusBanner(){
       This browser has no storage available at all (this can happen in private/incognito mode), so entries will only last for this session.
     </div>`;
   }
-  if (STORAGE_BACKEND === "local"){
+  if (STORAGE_BACKEND === "local" && !state.noteDismissed){
     return `<div class="note-box">
-      Saved on this device only (browser storage, not your Claude account). On iPhone, keep opening it the same way — via its <strong>Home Screen icon</strong> — so it always finds the same saved data.
+      <span>Saved on this device only. On iPhone, always open via its <strong>Home Screen icon</strong> so it finds the same saved data.</span>
+      <button class="note-close" data-action="dismiss-note" title="Dismiss">×</button>
     </div>`;
   }
   if (state.saveStatus && state.saveStatus.ok === false){
@@ -971,6 +987,9 @@ function attachEvents(){
   });
   document.querySelectorAll('[data-action="reset"]').forEach(el => {
     el.addEventListener("click", () => resetLedger(el.dataset.co));
+  });
+  document.querySelectorAll('[data-action="dismiss-note"]').forEach(el => {
+    el.addEventListener("click", () => { state.noteDismissed = true; render(); });
   });
   document.querySelectorAll('[data-action="export-one"]').forEach(el => {
     el.addEventListener("click", () => exportCompanyExcel(el.dataset.co));
